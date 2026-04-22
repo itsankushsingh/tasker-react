@@ -67,11 +67,11 @@ export default function UpdateTaskPage() {
   if (fetching) return <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-sky-400" /></div>;
 
   return (
-    <div className="max-w-2xl mx-auto py-12">
+    <div className="max-w-2xl mx-auto py-6 md:py-12 px-4 md:px-0">
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm"
+        className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm"
       >
         <div className="flex flex-col items-center mb-10 text-center">
           <div className="p-4 bg-sky-50 rounded-2xl mb-4">

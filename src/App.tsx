@@ -59,7 +59,7 @@ export default function App() {
         <main className="flex-1 flex overflow-hidden">
           {user && <Sidebar />}
           <section className="flex-1 overflow-y-auto bg-gray-50/50">
-            <div className="max-w-7xl mx-auto p-8">
+            <div className="max-w-7xl mx-auto p-4 md:p-8">
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />

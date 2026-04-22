@@ -164,7 +164,7 @@ export default function DashboardPage() {
 
       {/* Task List / Table */}
       <div className="bg-white border border-gray-200 rounded-2xl flex flex-col overflow-hidden shadow-sm">
-        <div className="grid grid-cols-6 text-[10px] uppercase font-bold text-gray-400 px-8 py-4 border-b border-gray-100 bg-gray-50/30">
+        <div className="hidden md:grid grid-cols-6 text-[10px] uppercase font-bold text-gray-400 px-8 py-4 border-b border-gray-100 bg-gray-50/30">
           <div className="col-span-2">Task Details</div>
           <div>Assigned To</div>
           <div>Due Date</div>
@@ -186,9 +186,9 @@ export default function DashboardPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="grid grid-cols-6 items-center px-8 py-5 border-b border-gray-50 hover:bg-gray-50/80 transition-colors group"
+                  className="flex flex-col md:grid md:grid-cols-6 md:items-center px-4 md:px-8 py-4 md:py-5 border-b border-gray-50 hover:bg-gray-50/80 transition-colors group gap-3 md:gap-0"
                 >
-                  <div className="col-span-2 pr-6">
+                  <div className="md:col-span-2 md:pr-6">
                     <p className={`text-sm font-bold text-gray-900 ${task.status === 'completed' ? 'line-through text-gray-400' : ''}`}>
                       {task.title}
                     </p>
@@ -228,7 +228,7 @@ export default function DashboardPage() {
                     </button>
                   </div>
 
-                  <div className="flex justify-end gap-2">
+                  <div className="flex justify-start md:justify-end gap-2 mt-2 md:mt-0 pt-3 md:pt-0 border-t border-gray-50 md:border-none">
                     <button 
                       onClick={() => navigate(`/update-task/${task._id || (task as any).id}`)}
                       className="w-8 h-8 flex items-center justify-center border border-gray-100 rounded-lg hover:bg-white hover:shadow-sm transition-all text-gray-400 hover:text-gray-900 cursor-pointer"

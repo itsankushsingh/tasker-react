@@ -34,11 +34,11 @@ export default function CreateTaskPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto py-12">
+    <div className="max-w-2xl mx-auto py-6 md:py-12 px-4 md:px-0">
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white border border-gray-100 rounded-[2.5rem] p-12 shadow-sm"
+        className="bg-white border border-gray-100 rounded-[2.5rem] p-6 md:p-12 shadow-sm"
       >
         <div className="flex flex-col items-center mb-10 text-center">
           <div className="w-16 h-16 bg-gray-50 border border-gray-100 rounded-[1.5rem] flex items-center justify-center mb-6">

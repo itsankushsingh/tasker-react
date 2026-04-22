@@ -29,11 +29,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[80vh]">
+    <div className="flex flex-col items-center justify-center min-h-[80vh] px-4 md:px-0">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-sm p-10 bg-white border border-gray-100 rounded-[2rem] shadow-sm"
+        className="w-full max-w-sm p-6 md:p-10 bg-white border border-gray-100 rounded-[2rem] shadow-sm"
       >
         <div className="flex flex-col items-center mb-10 text-center">
           <div className="w-12 h-12 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center mb-4">
