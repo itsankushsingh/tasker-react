@@ -15,7 +15,7 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError('');
-    
+
     try {
       const response = await loginUser({ email, password });
       localStorage.setItem('accessToken', response.data.accessToken);
@@ -30,7 +30,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh]">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-sm p-10 bg-white border border-gray-100 rounded-[2rem] shadow-sm"
@@ -76,7 +76,7 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full py-3 px-4 bg-gray-900 hover:bg-black text-white text-xs font-bold uppercase tracking-widest rounded-xl transition-all flex items-center justify-center space-x-2 disabled:opacity-50 shadow-lg shadow-gray-200 cursor-pointer"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Authenticate</span>}
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Login</span>}
           </button>
         </form>
 

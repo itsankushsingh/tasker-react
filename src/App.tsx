@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -27,11 +27,33 @@ function ProtectedRoute({ children, adminOnly = false }: { children: React.React
   return <>{children}</>;
 }
 
+function DynamicTitle() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const path = location.pathname;
+    let title = 'TaskFlow Pro';
+    
+    if (path.startsWith('/dashboard')) title = 'Dashboard | TaskFlow Pro';
+    else if (path.startsWith('/login')) title = 'Login | TaskFlow Pro';
+    else if (path.startsWith('/register')) title = 'Register | TaskFlow Pro';
+    else if (path.startsWith('/create-task')) title = 'Create Task | TaskFlow Pro';
+    else if (path.startsWith('/assign-task')) title = 'Assign Task | TaskFlow Pro';
+    else if (path.startsWith('/update-task')) title = 'Update Task | TaskFlow Pro';
+    else if (path.startsWith('/users')) title = 'Users | TaskFlow Pro';
+
+    document.title = title;
+  }, [location]);
+
+  return null;
+}
+
 export default function App() {
   const user = JSON.parse(localStorage.getItem('user') || 'null');
 
   return (
     <Router>
+      <DynamicTitle />
       <div className="h-screen flex flex-col bg-white text-gray-900 font-sans overflow-hidden">
         <Navbar />
         <main className="flex-1 flex overflow-hidden">
