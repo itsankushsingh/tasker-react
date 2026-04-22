@@ -86,6 +86,9 @@ export default function LoginPage() {
             Create Account
           </Link>
         </p>
+        <div className="mt-6 p-4 text-[10px] text-gray-500 bg-gray-50 rounded-xl border border-gray-100 text-center leading-relaxed">
+          Note: The backend is deployed on Render’s free tier, which may go into a sleep state after inactivity. The first request may take up to 60 seconds to respond. If you experience delays, please retry after a short wait.
+        </div>
       </motion.div>
     </div>
   );
